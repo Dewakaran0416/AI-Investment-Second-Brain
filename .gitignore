@@ -1,0 +1,28 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Your data stays on your machine: market files, databases, reports and logs are never committed
+data/**
+!data/**/
+!data/**/.gitkeep
+reports/**
+!reports/.gitkeep
+logs/**
+!logs/.gitkeep
+models/**
+!models/.gitkeep
+_update/
+
+# Secrets (API keys belong in environment variables, never in files)
+.env
+*.key
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

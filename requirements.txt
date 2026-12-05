@@ -1,0 +1,15 @@
+# AI Investment Second Brain — Python 3.11–3.13 (Windows 10/11, also runs on macOS/Linux)
+pandas>=2.2
+numpy>=1.26
+openpyxl>=3.1
+pyyaml>=6.0
+pymupdf>=1.24
+streamlit>=1.50
+pytest>=8.0
+
+# Later phases (not needed for v1 — install when you start that phase):
+# chromadb>=0.5        # semantic (embedding) search alongside the built-in SQLite full-text index
+# scikit-learn>=1.5    # statistical forecasting models
+# xgboost>=2.0         # advanced predictive models
+# AI assistant: bring your own model — Ollama (https://ollama.com, then `ollama pull llama3.1:8b`), LM Studio,
+# or any OpenAI-compatible API. No Python package needed: see README › Set up your AI assistant.

@@ -1,0 +1,84 @@
+# AI Investment Second Brain — settings. All paths are relative to the project root.
+project_name: AI Investment Second Brain
+version: 1.0.0
+
+paths:
+  db: data/database/investment_brain.db
+  raw: data/raw
+  processed: data/processed
+  backups: data/backups
+  reports: reports
+  logs: logs
+  models: models
+
+units:
+  money: INR crore          # every financial amount is stored in ₹ crore
+  shares: crore             # shares outstanding in crore (1 crore = 10 million)
+
+universe:
+  main_series: [EQ, BE, BZ]     # NSE main board equity series kept in the company universe
+  sme_series: [SM, ST, SZ]      # NSE Emerge (SME) series
+  exclude_name_words: [ETF, "MUTUAL FUND", BEES, "INVIT", "REIT"]
+
+# Industries/sectors whose balance sheets make debt, EBITDA and FCFF metrics meaningless.
+financial_sector_keywords: [bank, financ, nbfc, insurance, "capital markets", "asset management", broking]
+
+results_lag_days:          # point-in-time: results are assumed public this many days after period end
+  annual: 60
+  quarterly: 45
+
+forecast:
+  years: 5
+  growth_floor: -0.10
+  growth_cap: 0.30
+  long_run_growth: 0.08          # nominal growth every forecast fades towards by year 5
+  bear_growth_shift: -0.05
+  bull_growth_shift: 0.05
+  bear_margin_shift: -0.02
+  bull_margin_shift: 0.015
+  default_tax_rate: 0.2517
+  default_payout: 0.30
+  wc_pct_of_incremental_revenue: 0.10
+
+valuation:
+  wacc: 0.12
+  cost_of_equity: 0.13
+  terminal_growth: 0.05
+  wacc_sensitivity: [-0.02, -0.01, 0.0, 0.01, 0.02]
+  growth_sensitivity: [-0.01, 0.0, 0.01]
+  min_peers: 3
+
+scoring:
+  weights:
+    financial_health: 0.25
+    growth: 0.20
+    trends: 0.15
+    management: 0.15
+    valuation: 0.15
+    risk: 0.10
+  min_evidence_coverage: 0.60    # below this share of weighted evidence -> "Insufficient evidence"
+  min_annual_periods: 3
+
+# ---- AI research assistant: every user connects THEIR OWN model (README › Set up your AI assistant) ----
+# Option A (default, free, private): Ollama on this computer
+#   provider: ollama, host: http://localhost:11434, model: any model you pulled with `ollama pull <model>`
+# Option B: any OpenAI-compatible server — LM Studio (http://localhost:1234/v1), llama.cpp, vLLM — or a cloud API
+#   provider: openai_compatible, base_url: <server>/v1, model: <model id>,
+#   api_key_env: NAME of an environment variable that holds your key (never paste the key in this file)
+#   Note: with a cloud API, the facts and document passages for each question are sent to that provider.
+# Check the connection with:  python main.py ai-check
+llm:
+  enabled: true
+  provider: ollama               # ollama | openai_compatible
+  host: http://localhost:11434   # used by provider: ollama
+  base_url: http://localhost:1234/v1   # used by provider: openai_compatible
+  api_key_env: ""                # e.g. OPENAI_API_KEY; leave empty for local servers that need no key
+  model: llama3.1:8b             # Ollama tag or the server's model id
+  top_k_chunks: 6
+  temperature: 0.1
+  timeout_seconds: 180
+
+validation:
+  benchmark: NIFTY 50
+  horizons_days: [126, 252]      # ~6 and ~12 months of trading days
+  transaction_cost_pct: 0.004    # round trip: brokerage + STT + stamp + GST, approx
